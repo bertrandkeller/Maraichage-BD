@@ -1,0 +1,62 @@
+baseURL = 'http://localhost:1313/'
+title = 'Ça pousse pas tout seul — atelier BD'
+defaultContentLanguage = 'fr'
+locale = 'fr-FR'
+theme = ["github.com/lowdit/minigo", "github.com/lowdit/repogo"]
+
+[taxonomies]
+  etape = 'etapes'
+  activite = 'activites'
+  enjeu = 'enjeux'
+  culture = 'cultures'
+
+[outputs]
+  home = ['HTML']
+  section = ['HTML']
+  page = ['HTML', 'print']
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[markup.goldmark.parser.attribute]
+  title = true
+  block = true
+
+[params]
+  org = 'atelier-bd'
+  organisation = 'Ça pousse pas tout seul'
+
+[params.lowdit]
+  siteProfile = 'atelier'
+  homeEyebrow = 'Atelier BD · maraîchage'
+  view = 'none'
+  showPresentationLink = false
+  mainSections = ['modeles']
+  listStyle = 'cards'
+  showSummary = true
+  showDate = false
+
+[[menus.main]]
+  name = 'Déroulé'
+  url = '/modeles/histoire-du-maraicher/deroule/'
+  weight = 1
+[[menus.main]]
+  name = 'Dossier'
+  url = '/dossier/'
+  weight = 2
+[[menus.main]]
+  name = 'Jalons'
+  url = '/jalons/'
+  weight = 3
+[[menus.main]]
+  name = 'Matière'
+  url = '/matiere/'
+  weight = 4
+[[menus.main]]
+  name = 'Boîtes'
+  url = '/boites/'
+  weight = 5
+
+[module]
+  # Modules Lowdit (minigo, lowdit-kit…) résolus sur les dépôts locaux.
+  workspace = "../bin/hugo.work"
