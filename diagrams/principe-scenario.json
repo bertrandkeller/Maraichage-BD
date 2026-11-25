@@ -1,0 +1,14 @@
+{
+  "type": "layers",
+  "lang": "fr",
+  "title": "Le livre, vu du scénario",
+  "subtitle": "Les fiches nourrissent. Elles ne sont pas le livre.",
+  "caption": "On écrit de haut en bas. On n'ouvre une fiche que si une scène en a besoin.",
+  "layers": [
+    {"label": "Livre", "sub": "Ce que le lecteur tient", "items": ["format", "lecture", "fin"]},
+    {"label": "Scénario", "sub": "Quelqu'un veut quelque chose", "items": ["personnage", "but", "obstacle"], "focal": true},
+    {"label": "Séquences", "sub": "Un moment, une tension", "items": ["mois", "tension"]},
+    {"label": "Scènes", "sub": "Ce qu'on voit", "items": ["geste", "parole", "aléa"]},
+    {"label": "Fiches", "sub": "Matière brute, pas des chapitres", "items": ["fait", "témoignage", "question"]}
+  ]
+}

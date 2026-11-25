@@ -1,0 +1,20 @@
+{{ $deroule := "modeles/histoire-du-maraicher/deroule/" | relLangURL }}
+{{ partial "atelier/viz-groupes.html" (dict
+  "id" (.id | default "livre")
+  "titre" (.titre | default "Trois temps, sept cases")
+  "acts" (slice
+    (dict "nom" "Dire" "jetons" (slice
+      (dict "nom" "Le constat" "couleur" "#c45c26" "href" (printf "%s#partie-1" $deroule))
+      (dict "nom" "Qui il est" "couleur" "#6b3a24" "href" (printf "%s#partie-2" $deroule))
+    ))
+    (dict "nom" "Voir" "jetons" (slice
+      (dict "nom" "La ferme" "couleur" "#3f6b45" "href" (printf "%s#partie-3" $deroule))
+      (dict "nom" "Les gros" "couleur" "#3d5a73" "href" (printf "%s#partie-4" $deroule))
+      (dict "nom" "S'adapter" "couleur" "#c4a35a" "href" (printf "%s#partie-5" $deroule))
+    ))
+    (dict "nom" "Tenir" "jetons" (slice
+      (dict "nom" "Communauté" "couleur" "#4a7c74" "href" (printf "%s#partie-6" $deroule))
+      (dict "nom" "Replanter" "couleur" "#2d4a32" "href" (printf "%s#partie-7" $deroule))
+    ))
+  )
+) }}

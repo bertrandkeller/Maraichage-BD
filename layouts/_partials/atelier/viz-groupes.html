@@ -1,0 +1,64 @@
+{{/* Groupes d'étapes : jetons colorés, un choisi, une scène.
+     Attendu : dict id, titre, acts (slice de dict nom, jetons).
+     Chaque jeton : nom, couleur, href (optionnel), role (base|suite). */}}
+{{- $id := .id | default "viz" -}}
+{{- $acts := .acts -}}
+<div class="viz" data-viz="{{ $id }}">
+  {{ with .titre }}<p class="viz__eyebrow" id="{{ $id }}-lbl">{{ . }}</p>{{ end }}
+  <div class="viz__acts" role="radiogroup" aria-labelledby="{{ $id }}-lbl">
+    {{- range $i, $act := $acts }}
+    <label class="viz__act">
+      <input type="radio" name="viz-{{ $id }}" id="{{ $id }}-{{ $i }}" value="{{ $i }}"{{ if eq $i 0 }} checked{{ end }}>
+      <span class="viz__act-nom">{{ $act.nom }}</span>
+      <span class="viz__jetons">
+        {{- range $j, $jtn := $act.jetons }}
+        <span class="viz__jeton" style="--jeton: {{ $jtn.couleur | safeCSS }}; --i: {{ $j }}" title="{{ $jtn.nom }}">{{ $jtn.nom }}</span>
+        {{- end }}
+      </span>
+    </label>
+    {{- end }}
+  </div>
+  <svg class="viz__fil" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true">
+    <path class="viz__fil-p viz__fil-p--1" d="M16 0 V6 H4 V14" />
+    <path class="viz__fil-p viz__fil-p--2" d="M50 0 V14" />
+    <path class="viz__fil-p viz__fil-p--3" d="M84 0 V6 H96 V14" />
+    <path class="viz__fil-p viz__fil-p--4" d="M92 0 V14" />
+  </svg>
+  <div class="viz__scenes">
+    {{- range $i, $act := $acts }}
+      {{- $base := index $act.jetons 0 -}}
+      {{- $suite := slice -}}
+      {{- if gt (len $act.jetons) 1 }}{{ $suite = after 1 $act.jetons }}{{ end }}
+    <div class="viz__scene" data-act="{{ $i }}">
+      {{ if $base.href }}
+      <a class="viz__pane viz__pane--base" href="{{ $base.href }}" style="--jeton: {{ $base.couleur | safeCSS }}">
+        <span class="viz__pane-k">{{ $act.nom }}</span>
+        <span class="viz__pane-t">{{ $base.nom }}</span>
+      </a>
+      {{ else }}
+      <div class="viz__pane viz__pane--base" style="--jeton: {{ $base.couleur | safeCSS }}">
+        <span class="viz__pane-k">{{ $act.nom }}</span>
+        <span class="viz__pane-t">{{ $base.nom }}</span>
+      </div>
+      {{ end }}
+      <div class="viz__room{{ if not $suite }} viz__room--vide{{ end }}">
+        {{- if $suite }}
+          {{- range $suite }}
+            {{ if .href }}
+        <a class="viz__pane" href="{{ .href }}" style="--jeton: {{ .couleur | safeCSS }}">
+          <span class="viz__pane-t">{{ .nom }}</span>
+        </a>
+            {{ else }}
+        <div class="viz__pane" style="--jeton: {{ .couleur | safeCSS }}">
+          <span class="viz__pane-t">{{ .nom }}</span>
+        </div>
+            {{ end }}
+          {{- end }}
+        {{- else }}
+        <span>De la place. D’autres cases viendront ici.</span>
+        {{- end }}
+      </div>
+    </div>
+    {{- end }}
+  </div>
+</div>

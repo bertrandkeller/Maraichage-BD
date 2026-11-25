@@ -1,0 +1,16 @@
+{
+  "type": "process",
+  "lang": "fr",
+  "title": "Histoire du maraîcher",
+  "subtitle": "Déroulé v0 · BD romancée · 7 parties",
+  "caption": "Pagination grossière. À valider à deux avant tout script.",
+  "steps": [
+    {"label": "Le constat", "sub": "pas viable"},
+    {"label": "Qui il est", "sub": "son histoire"},
+    {"label": "La ferme", "sub": "comment ça marche", "focal": true},
+    {"label": "Les gros", "sub": "modèle déséquilibré"},
+    {"label": "S'adapter", "sub": "aléas et choix"},
+    {"label": "La communauté", "sub": "ce qui fait tenir"},
+    {"label": "Replanter", "sub": "savoir et essai"}
+  ]
+}

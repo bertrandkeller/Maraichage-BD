@@ -1,0 +1,15 @@
+{
+  "type": "process",
+  "lang": "fr",
+  "title": "Écrire le livre par le scénario",
+  "subtitle": "Six passes. Les fiches n'arrivent qu'à la fin.",
+  "caption": "Le script de la motteuse a sauté les passes 2, 3 et 4. C'est pour cela qu'il sonne juste sans l'être.",
+  "steps": [
+    {"label": "Poser la question", "sub": "faire tenir la ferme"},
+    {"label": "Choisir le personnage", "sub": "ce qu'il veut"},
+    {"label": "Tenir l'année", "sub": "début et fin"},
+    {"label": "Découper", "sub": "une tension par séquence"},
+    {"label": "Écrire les scènes", "sub": "ce qu'on voit", "focal": true},
+    {"label": "Nourrir les fiches", "sub": "rien de plus"}
+  ]
+}
