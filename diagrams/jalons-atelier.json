@@ -1,0 +1,22 @@
+{
+  "type": "gantt",
+  "lang": "fr",
+  "title": "Jalons de l'atelier",
+  "subtitle": "Ce qui est fait, ce qu'on valide, ce qui attend le dessin",
+  "caption": "Les dates bougeront. Le déroulé validé est le prochain vrai jalon.",
+  "today": "2026-10-30",
+  "tasks": [
+    {"id": "p1", "label": "Phase 1 — rangement", "section": "Fait", "start": "2026-10-20", "days": 8, "done": true},
+    {"id": "der", "label": "Valider le déroulé", "section": "Écrire", "start": "2026-10-30", "days": 21, "focal": true},
+    {"id": "syn", "label": "Synopsis et fin", "section": "Écrire", "after": "der", "days": 14},
+    {"id": "scr", "label": "Script partie 1", "section": "Écrire", "after": "syn", "days": 21},
+    {"id": "ter", "label": "Entretien terrain", "section": "Terrain", "start": "2026-11-03", "days": 40},
+    {"id": "dos", "label": "Dossier imprimable v1", "section": "Convaincre", "after": "syn", "days": 14},
+    {"id": "pre", "label": "Préplanches", "section": "Dessin", "after": "scr", "days": 45},
+    {"id": "imm", "label": "Site immersif", "section": "Plus tard", "after": "pre", "days": 30}
+  ],
+  "milestones": [
+    {"label": "Déroulé tenu", "date": "2026-11-20", "focal": true},
+    {"label": "Dossier v1", "date": "2027-01-15"}
+  ]
+}

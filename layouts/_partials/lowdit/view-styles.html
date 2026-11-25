@@ -1,0 +1,11 @@
+{{/* Même pile que Minigo, sans repli « catalog » : l'atelier a sa propre peau. */}}
+<link rel="stylesheet" href="{{ "assets/css/lowdit-system.css" | relURL }}">
+{{- $view := partial "lowdit/resolve-view.html" . -}}
+{{- if $view -}}
+{{- $viewCss := resources.Get (printf "css/views/%s.css" $view) -}}
+{{- if $viewCss -}}
+  {{- with $viewCss | minify -}}
+    <link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{- end -}}
+{{- end -}}
+{{- end -}}

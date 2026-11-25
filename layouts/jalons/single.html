@@ -1,0 +1,16 @@
+{{ define "main" }}
+<article>
+  <header class="bd-cover">
+    <p class="bd-cover__stamp">30 oct. 2026</p>
+    <p class="bd-cover__eyebrow">Suivi de projet</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="bd-cover__lead">{{ . }}</p>{{ end }}
+  </header>
+  <figure class="bd-schema">
+    <img src="{{ "diagrams/jalons-atelier.svg" | relURL }}" alt="Jalons de l'atelier : valider le déroulé, puis synopsis, script, dossier, préplanches." width="1684" height="880">
+  </figure>
+  <div class="minigo-body">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}

@@ -1,0 +1,65 @@
+{{ define "head" }}
+{{ partial "atelier/viz-css.html" . }}
+{{ end }}
+{{ define "main" }}
+<article>
+  <header class="bd-cover">
+    <p class="bd-cover__stamp">CSS</p>
+    <p class="bd-cover__eyebrow">Langage visuel</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="bd-cover__lead">{{ . }}</p>{{ end }}
+  </header>
+  <div class="minigo-body">
+    {{ .Content }}
+  </div>
+
+  <section class="bd-block" aria-labelledby="viz-livre-title">
+    <h2 id="viz-livre-title">1. Étape = groupe de jetons</h2>
+    <p class="bd-muted">Cliquer un groupe. Il s’encre. Les autres pâlissent. Un fil descend. La première boîte s’ouvre en scène, les autres restent à côté.</p>
+    {{ partial "atelier/viz-livre.html" (dict "id" "kit-livre" "titre" "Le livre") }}
+  </section>
+
+  <section class="bd-block" aria-labelledby="viz-temps-title">
+    <h2 id="viz-temps-title">2. Même grammaire, autre histoire</h2>
+    <p class="bd-muted">Trois temps du projet, pas sept parties. Les boîtes suffisent : on change les noms, pas le CSS.</p>
+    {{ partial "atelier/viz-groupes.html" (dict
+      "id" "kit-temps"
+      "titre" "Le site, deux temps plus un"
+      "acts" (slice
+        (dict "nom" "Atelier" "jetons" (slice
+          (dict "nom" "Déroulé" "couleur" "#c45c26" "href" ("modeles/histoire-du-maraicher/deroule/" | relLangURL))
+          (dict "nom" "Jalons" "couleur" "#c4a35a" "href" ("jalons/" | relLangURL))
+          (dict "nom" "Dossier" "couleur" "#6b3a24" "href" ("dossier/" | relLangURL))
+        ))
+        (dict "nom" "Terrain" "jetons" (slice
+          (dict "nom" "Entretien" "couleur" "#3f6b45" "href" ("terrain/" | relLangURL))
+          (dict "nom" "Photos" "couleur" "#3d5a73")
+        ))
+        (dict "nom" "Plus tard" "jetons" (slice
+          (dict "nom" "Préplanches" "couleur" "#c4a35a")
+          (dict "nom" "Univers dessiné" "couleur" "#3f6b45" "href" ("projets/site-immersif/" | relLangURL))
+        ))
+      )
+    ) }}
+  </section>
+
+  <section class="bd-block" aria-labelledby="viz-nid-title">
+    <h2 id="viz-nid-title">3. Boîtes dans une boîte</h2>
+    <p class="bd-muted">Pas d’étapes. Un contenant, des cases dedans. Une serre, un hangar, un étal.</p>
+    <div class="viz-nid" role="list">
+      <div class="viz-nid__cell viz-nid__cell--in" style="--jeton: #3f6b45; --i: 0" role="listitem">
+        <strong>Serre à plants</strong>
+        <span>Chaleur, mottes, février</span>
+      </div>
+      <div class="viz-nid__cell viz-nid__cell--in" style="--jeton: #6b3a24; --i: 1" role="listitem">
+        <strong>Parcelles</strong>
+        <span>Le ciel dessus</span>
+      </div>
+      <div class="viz-nid__cell viz-nid__cell--in" style="--jeton: #3d5a73; --i: 2" role="listitem">
+        <strong>Chambre froide</strong>
+        <span>Ce qui attend la vente</span>
+      </div>
+    </div>
+  </section>
+</article>
+{{ end }}

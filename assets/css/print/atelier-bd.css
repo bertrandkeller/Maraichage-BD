@@ -1,0 +1,54 @@
+/* Peau print du dossier — même encre que l'atelier écran. */
+
+:root {
+  --repogo-accent: #6b3a24;
+  --print-accent: #6b3a24;
+  --bd-paper: #f3ead8;
+  --bd-ink: #1a1612;
+  --bd-terre: #6b3a24;
+  --bd-serre: #3f6b45;
+  --bd-rouille: #c45c26;
+}
+
+#cover,
+.pagedjs_page {
+  background: var(--bd-paper);
+}
+
+.a-completer {
+  display: block;
+  min-height: 28mm;
+  margin: 3mm 0 6mm;
+  padding: 3mm 4mm;
+  border: 0.6pt dashed var(--bd-terre);
+  background: repeating-linear-gradient(
+    transparent,
+    transparent 7.5mm,
+    rgba(107, 58, 36, 0.12) 7.5mm,
+    rgba(107, 58, 36, 0.12) 7.8mm
+  );
+  color: var(--bd-terre);
+  font-size: 9pt;
+  break-inside: avoid;
+}
+
+.a-completer::before {
+  content: "À compléter · ";
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--bd-rouille);
+}
+
+.a-completer--long {
+  min-height: 55mm;
+}
+
+table {
+  break-inside: avoid;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}

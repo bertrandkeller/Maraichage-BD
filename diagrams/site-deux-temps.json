@@ -1,0 +1,13 @@
+{
+  "type": "layers",
+  "lang": "fr",
+  "title": "Le site, deux temps",
+  "subtitle": "Atelier visuel d'abord. Univers dessiné ensuite.",
+  "caption": "Les fiches restent, en pages intérieures. Elles ne sont plus la vitrine.",
+  "layers": [
+    {"label": "Public", "sub": "Plus tard : la ferme explorable", "items": ["plan", "planches", "lieux"]},
+    {"label": "Atelier", "sub": "Maintenant : valider et convaincre", "items": ["déroulé", "jalons", "dossier"], "focal": true},
+    {"label": "Matière", "sub": "Fiches, pas la vitrine", "items": ["étapes", "machines", "sources"]},
+    {"label": "Terrain", "sub": "La ferme réelle", "items": ["entretien", "photos"]}
+  ]
+}

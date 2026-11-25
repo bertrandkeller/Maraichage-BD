@@ -1,0 +1,322 @@
+/* Langage des boîtes — jetons, groupes, étapes, zoom.
+   Voir docs/CHARTE.md. Pas de glow, pas de carte produit : filet d'encre. */
+
+:root {
+  --viz-jeton: 2.55rem;
+  --viz-gutter: 0.35rem;
+  --viz-orage: #3d5a73;
+  --viz-paille: #c4a35a;
+}
+
+.viz {
+  --viz-from: 16%;
+  display: grid;
+  gap: 0;
+  margin: 1.25rem 0 2rem;
+}
+
+.viz__eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bd-terre);
+}
+
+.viz__acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem 1.4rem;
+  align-items: flex-end;
+}
+
+.viz__act {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  cursor: pointer;
+  margin: 0;
+  padding: 0;
+  transition: opacity 0.28s ease;
+}
+
+.viz__act input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.viz__act-nom {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bd-terre);
+  text-align: center;
+}
+
+.viz__jetons {
+  display: flex;
+  gap: var(--viz-gutter);
+  padding: 0.4rem;
+  border: 2px solid color-mix(in srgb, var(--bd-ink) 28%, transparent);
+  background: var(--bd-paper);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.viz__act:has(input:checked) .viz__jetons {
+  border-color: var(--bd-ink);
+  border-width: 3px;
+  box-shadow: 4px 4px 0 var(--bd-ink);
+}
+
+.viz__act:has(input:focus-visible) .viz__jetons {
+  outline: 3px solid var(--bd-rouille);
+  outline-offset: 3px;
+}
+
+.viz:has(.viz__act input:checked) .viz__act:not(:has(input:checked)) {
+  opacity: 0.4;
+}
+
+.viz:has(.viz__act input:checked) .viz__act:not(:has(input:checked)) .viz__jetons {
+  filter: grayscale(0.35);
+}
+
+.viz__jeton {
+  --i: 0;
+  box-sizing: border-box;
+  width: var(--viz-jeton);
+  height: var(--viz-jeton);
+  flex: 0 0 var(--viz-jeton);
+  border: 2px solid var(--bd-ink);
+  background: var(--jeton, var(--bd-serre));
+  color: transparent;
+  font-size: 0;
+  animation: viz-pop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 70ms);
+}
+
+.viz__act:hover .viz__jeton,
+.viz__act:has(input:checked) .viz__jeton {
+  animation-play-state: running;
+}
+
+/* Fil : de l'étape choisie vers la scène */
+
+.viz__fil {
+  display: block;
+  width: 100%;
+  height: 1.75rem;
+  margin: 0;
+  overflow: visible;
+}
+
+.viz__fil path {
+  fill: none;
+  stroke: var(--bd-ink);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+  stroke-linecap: square;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+  stroke-dashoffset: 160;
+}
+
+.viz:has(.viz__act:nth-child(1) input:checked) .viz__fil-p--1,
+.viz:has(.viz__act:nth-child(2) input:checked) .viz__fil-p--2,
+.viz:has(.viz__act:nth-child(3) input:checked) .viz__fil-p--3,
+.viz:has(.viz__act:nth-child(4) input:checked) .viz__fil-p--4 {
+  opacity: 1;
+  animation: viz-draw 0.55s ease-out forwards;
+}
+
+/* Scène : la boîte s'ouvre */
+
+.viz__scenes {
+  position: relative;
+}
+
+.viz__scene {
+  display: none;
+  grid-template-columns: minmax(9.5rem, 32%) 1fr;
+  gap: 0.55rem;
+  min-height: 13rem;
+  padding: 0.65rem;
+  border: var(--bd-filet);
+  background: var(--bd-paper-2);
+  animation: viz-open 0.4s ease both;
+}
+
+.viz:has(.viz__act:nth-child(1) input:checked) .viz__scene:nth-child(1),
+.viz:has(.viz__act:nth-child(2) input:checked) .viz__scene:nth-child(2),
+.viz:has(.viz__act:nth-child(3) input:checked) .viz__scene:nth-child(3),
+.viz:has(.viz__act:nth-child(4) input:checked) .viz__scene:nth-child(4) {
+  display: grid;
+}
+
+.viz__pane {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 7rem;
+  padding: 0.85rem 1rem;
+  border: 2px solid var(--bd-ink);
+  background: color-mix(in srgb, var(--jeton, var(--bd-serre)) 32%, var(--bd-paper));
+  color: var(--bd-ink);
+  text-decoration: none;
+}
+
+.viz__pane:hover,
+.viz__pane:focus-visible {
+  background: color-mix(in srgb, var(--jeton, var(--bd-serre)) 48%, var(--bd-paper));
+}
+
+.viz__pane--base {
+  border-width: 3px;
+  font-family: Georgia, "Iowan Old Style", serif;
+}
+
+.viz__pane-k {
+  display: block;
+  font-size: 0.7rem;
+  font-family: system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bd-terre);
+  margin-bottom: 0.35rem;
+}
+
+.viz__pane-t {
+  font-size: clamp(1.15rem, 2.4vw, 1.7rem);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.viz__pane--base .viz__pane-t {
+  font-size: clamp(1.35rem, 3vw, 2rem);
+}
+
+.viz__room {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  min-height: 7rem;
+  padding: 0.45rem;
+  border: 2px dashed var(--bd-terre);
+  background: var(--bd-paper);
+}
+
+.viz__room .viz__pane {
+  flex: 1 1 7rem;
+  min-height: 6.5rem;
+}
+
+.viz__room:empty,
+.viz__room--vide {
+  align-items: center;
+  justify-content: center;
+  color: var(--bd-terre);
+  font-size: 0.85rem;
+}
+
+/* Nid : boîtes dans une boîte, sans étapes */
+
+.viz-nid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+  padding: 0.7rem;
+  border: var(--bd-filet);
+  background: var(--bd-paper-2);
+}
+
+.viz-nid__cell {
+  display: grid;
+  place-items: center;
+  min-height: 5.5rem;
+  padding: 0.6rem;
+  border: 2px solid var(--bd-ink);
+  background: var(--bd-paper);
+  text-align: center;
+  animation: viz-pop 0.5s both;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+
+.viz-nid__cell--in {
+  background: color-mix(in srgb, var(--jeton, var(--bd-serre)) 28%, var(--bd-paper));
+}
+
+.viz-nid__cell strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 1.05rem;
+}
+
+.viz-nid__cell span {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.78rem;
+  color: var(--bd-terre);
+}
+
+@keyframes viz-pop {
+  from {
+    transform: scale(0.55);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes viz-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes viz-open {
+  from {
+    opacity: 0;
+    transform: translateY(-0.4rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  .viz__scene {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .viz-nid {
+    grid-template-columns: 1fr;
+  }
+
+  .viz__jeton {
+    width: 2.15rem;
+    height: 2.15rem;
+    flex-basis: 2.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .viz__jeton,
+  .viz__scene,
+  .viz__fil path,
+  .viz-nid__cell {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+    stroke-dashoffset: 0;
+  }
+}

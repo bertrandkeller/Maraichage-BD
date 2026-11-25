@@ -1,0 +1,33 @@
+:root {
+  --print-accent: #6b3a24;
+  --repogo-accent: #6b3a24;
+}
+
+.a-completer {
+  display: block;
+  min-height: 22mm;
+  margin: 3mm 0 6mm;
+  padding: 3mm 4mm;
+  border: 0.6pt dashed #6b3a24;
+  background: repeating-linear-gradient(
+    transparent,
+    transparent 7.5mm,
+    rgba(107, 58, 36, 0.12) 7.5mm,
+    rgba(107, 58, 36, 0.12) 7.8mm
+  );
+  color: #6b3a24;
+  font-size: 9pt;
+  break-inside: avoid;
+}
+
+.a-completer::before {
+  content: "À compléter · ";
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #c45c26;
+}
+
+.a-completer--long {
+  min-height: 40mm;
+}

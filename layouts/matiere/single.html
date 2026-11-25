@@ -1,0 +1,37 @@
+{{ define "main" }}
+<article>
+  <header class="bd-cover">
+    <p class="bd-cover__eyebrow">Pages intérieures</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="bd-cover__lead">{{ . }}</p>{{ end }}
+  </header>
+  <div class="minigo-body">
+    {{ .Content }}
+  </div>
+  <nav class="bd-matiere-grid" aria-label="Matière du dépôt">
+    {{ range slice
+      (dict "href" "modeles/" "n" "01" "t" "Modèles" "p" "Types d'ouvrages")
+      (dict "href" "univers/" "n" "02" "t" "Univers" "p" "La bible")
+      (dict "href" "personnages/" "n" "03" "t" "Personnages" "p" "Qui on suit")
+      (dict "href" "lieux/" "n" "04" "t" "Lieux" "p" "La ferme")
+      (dict "href" "projets/" "n" "05" "t" "Projets" "p" "Les autres pistes")
+      (dict "href" "etapes/" "n" "06" "t" "Étapes" "p" "De la graine à la vente")
+      (dict "href" "activites/" "n" "07" "t" "Activités" "p" "Les ateliers")
+      (dict "href" "enjeux/" "n" "08" "t" "Enjeux" "p" "Ce qui pèse")
+      (dict "href" "materiel/" "n" "09" "t" "Matériel" "p" "Machines")
+      (dict "href" "techniques/" "n" "10" "t" "Techniques" "p" "Gestes")
+      (dict "href" "pratiques/" "n" "11" "t" "Pratiques" "p" "Comment on fait")
+      (dict "href" "cultures/" "n" "12" "t" "Cultures" "p" "Ail, tomate…")
+      (dict "href" "sources/" "n" "13" "t" "Sources" "p" "Preuves")
+      (dict "href" "terrain/" "n" "14" "t" "Terrain" "p" "Entretiens")
+      (dict "href" "veille/" "n" "15" "t" "Veille" "p" "BD web")
+    }}
+    <a class="bd-rail__cell" href="{{ .href | relLangURL }}">
+      <span class="bd-rail__n">{{ .n }}</span>
+      <span class="bd-rail__t">{{ .t }}</span>
+      <span class="bd-rail__p">{{ .p }}</span>
+    </a>
+    {{ end }}
+  </nav>
+</article>
+{{ end }}

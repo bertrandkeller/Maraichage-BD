@@ -1,0 +1,16 @@
+{
+  "type": "loop",
+  "lang": "fr",
+  "title": "Cycle d'amélioration",
+  "subtitle": "Un défaut par tour. Pas de nouvelle fiche.",
+  "caption": "Faux : inventé. Flou : on ne peut pas le dessiner. Creux : ça n'avance pas l'histoire.",
+  "center": "Scène juste",
+  "centerSub": "vraie, nette, utile",
+  "steps": [
+    {"label": "Lire la scène"},
+    {"label": "Nommer le défaut", "sub": "faux, flou ou creux"},
+    {"label": "Poser une question", "sub": "terrain ou source", "focal": true},
+    {"label": "Réécrire la scène"},
+    {"label": "Corriger la fiche", "sub": "ce que la scène a appris"}
+  ]
+}

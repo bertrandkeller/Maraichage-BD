@@ -1,0 +1,22 @@
+{{ define "main" }}
+<article class="bd-workbook">
+  <header class="bd-cover">
+    <p class="bd-cover__stamp">À remplir</p>
+    <p class="bd-cover__eyebrow">Dossier de production · v0</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="bd-cover__lead">{{ . }}</p>{{ end }}
+    <p class="bd-actions">
+      {{ with .OutputFormats.Get "print" }}
+      <a class="bd-btn bd-btn--serre" href="{{ .RelPermalink }}">Imprimer le dossier</a>
+      {{ end }}
+      <a class="bd-btn" href="{{ "modeles/histoire-du-maraicher/deroule/" | relLangURL }}">Le déroulé</a>
+    </p>
+  </header>
+  <figure class="bd-schema">
+    <img src="{{ "diagrams/deroule-histoire-maraicher.svg" | relURL }}" alt="Les sept parties du livre" width="1600" height="720">
+  </figure>
+  <div class="minigo-body">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}

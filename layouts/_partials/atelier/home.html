@@ -1,0 +1,92 @@
+<section class="bd-cover">
+  <p class="bd-cover__stamp">Atelier · v0</p>
+  <p class="bd-cover__eyebrow">{{ site.Params.lowdit.homeEyebrow | default "Univers BD" }}</p>
+  <h1>{{ .Title }}</h1>
+  {{ with .Description }}<p class="bd-cover__lead">{{ . }}</p>{{ end }}
+  <blockquote class="bd-quote">
+    Le modèle de ferme en maraîchage n'est pas viable. Je vais vous expliquer pourquoi.
+    <cite>Ouverture du livre — à valider avec le maraîcher</cite>
+  </blockquote>
+  <p class="bd-actions">
+    <a class="bd-btn bd-btn--serre" href="{{ "modeles/histoire-du-maraicher/deroule/" | relLangURL }}">Valider le déroulé</a>
+    <a class="bd-btn" href="{{ "dossier/" | relLangURL }}">Dossier à imprimer</a>
+    <a class="bd-btn" href="{{ "jalons/" | relLangURL }}">Jalons</a>
+  </p>
+</section>
+
+<section class="bd-block" aria-labelledby="rail-title">
+  <h2 id="rail-title">Le livre, en sept cases</h2>
+  <p class="bd-muted">Chemin de fer grossier. Une case = une partie à tenir ou à corriger à deux.</p>
+  <nav class="bd-rail" aria-label="Déroulé de l'histoire du maraîcher">
+    {{- $deroule := "modeles/histoire-du-maraicher/deroule/" | relLangURL -}}
+    <a class="bd-rail__cell bd-rail__cell--focal" href="{{ $deroule }}#partie-1">
+      <span class="bd-rail__n">01</span>
+      <span class="bd-rail__t">Le constat</span>
+      <span class="bd-rail__p">p. 1–8</span>
+    </a>
+    <a class="bd-rail__cell" href="{{ $deroule }}#partie-2">
+      <span class="bd-rail__n">02</span>
+      <span class="bd-rail__t">Qui il est</span>
+      <span class="bd-rail__p">p. 9–22</span>
+    </a>
+    <a class="bd-rail__cell" href="{{ $deroule }}#partie-3">
+      <span class="bd-rail__n">03</span>
+      <span class="bd-rail__t">La ferme</span>
+      <span class="bd-rail__p">p. 23–58</span>
+    </a>
+    <a class="bd-rail__cell" href="{{ $deroule }}#partie-4">
+      <span class="bd-rail__n">04</span>
+      <span class="bd-rail__t">Les gros</span>
+      <span class="bd-rail__p">p. 59–74</span>
+    </a>
+    <a class="bd-rail__cell" href="{{ $deroule }}#partie-5">
+      <span class="bd-rail__n">05</span>
+      <span class="bd-rail__t">S'adapter</span>
+      <span class="bd-rail__p">p. 75–90</span>
+    </a>
+    <a class="bd-rail__cell" href="{{ $deroule }}#partie-6">
+      <span class="bd-rail__n">06</span>
+      <span class="bd-rail__t">Communauté</span>
+      <span class="bd-rail__p">p. 91–106</span>
+    </a>
+    <a class="bd-rail__cell" href="{{ $deroule }}#partie-7">
+      <span class="bd-rail__n">07</span>
+      <span class="bd-rail__t">Replanter</span>
+      <span class="bd-rail__p">p. 107–118</span>
+    </a>
+  </nav>
+</section>
+
+<section class="bd-block" aria-labelledby="acts-title">
+  <h2 id="acts-title">Le livre, en trois temps</h2>
+  <p class="bd-muted">Même histoire que les sept cases, regroupée. Un groupe = un acte. Cliquer pour ouvrir.</p>
+  {{ partial "atelier/viz-livre.html" (dict "id" "livre" "titre" "Trois temps, sept cases") }}
+  <p class="bd-muted">Le langage des boîtes (jeton, groupe, zoom) se réemploie : <a href="{{ "boites/" | relLangURL }}">voir le kit</a>.</p>
+</section>
+
+<section class="bd-block" aria-labelledby="now-title">
+  <h2 id="now-title">Où on en est</h2>
+  <figure class="bd-schema">
+    <img src="{{ "diagrams/jalons-atelier.svg" | relURL }}" alt="Jalons : valider le déroulé, puis synopsis, script, dossier, préplanches." width="1684" height="880">
+  </figure>
+</section>
+
+<div class="bd-split">
+  <article class="bd-card">
+    <h3>Le dossier</h3>
+    <p>Un seul document à imprimer pour un éditeur, un financeur ou le dessinateur : intention, pitch, déroulé, cases à remplir (synopsis, budget, partenaires).</p>
+    <p><a class="bd-btn bd-btn--serre" href="{{ "dossier/" | relLangURL }}">Ouvrir le dossier</a>
+      {{ with site.GetPage "/dossier" }}{{ with .OutputFormats.Get "print" }}
+      <a class="bd-btn" href="{{ .RelPermalink }}">Version imprimable</a>
+      {{ end }}{{ end }}</p>
+  </article>
+  <article class="bd-card">
+    <h3>Ensuite : l'univers dessiné</h3>
+    <p>Quand les planches existent, ce site devient une ferme explorable. Pour l'instant, le visuel c'est le chemin de fer, les jalons, le papier.</p>
+    <figure class="bd-schema">
+      <img src="{{ "diagrams/site-deux-temps.svg" | relURL }}" alt="Quatre couches : public plus tard, atelier maintenant, matière intérieure, terrain." width="1280" height="680">
+    </figure>
+  </article>
+</div>
+
+<p class="bd-matiere">Les fiches métier (étapes, machines, sources) restent dans le dépôt, en <a href="{{ "matiere/" | relLangURL }}">pages intérieures</a>. Elles ne sont plus la vitrine.</p>

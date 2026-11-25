@@ -1,0 +1,23 @@
+{{ define "main" }}
+<header class="minigo-page-header">
+  <h1>{{ .Title }}</h1>
+  {{ with .Description }}<p class="minigo-desc">{{ . }}</p>{{ end }}
+</header>
+{{ with .Content }}<div class="minigo-intro">{{ . }}</div>{{ end }}
+<section class="bd-split" aria-label="Modèles">
+  {{ range .Pages }}
+  <article class="bd-card">
+    <p class="bd-cover__eyebrow">{{ .Params.type_ouvrage | default "modèle" }}</p>
+    <h2>{{ .Title }}</h2>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    <p class="bd-muted">{{ .Params.pagination_cible }} · {{ .Params.etape_creation }}</p>
+    <p class="bd-actions">
+      <a class="bd-btn bd-btn--serre" href="{{ .RelPermalink }}">Le modèle</a>
+      {{ with .GetPage "deroule.md" }}
+      <a class="bd-btn" href="{{ .RelPermalink }}">Déroulé</a>
+      {{ end }}
+    </p>
+  </article>
+  {{ end }}
+</section>
+{{ end }}

@@ -1,0 +1,427 @@
+/* Charte atelier BD — papier, encre, cases. Voir docs/CHARTE.md */
+
+:root {
+  --bd-paper: #f3ead8;
+  --bd-paper-2: #e7dcc4;
+  --bd-ink: #1a1612;
+  --bd-terre: #6b3a24;
+  --bd-serre: #3f6b45;
+  --bd-rouille: #c45c26;
+  --bd-ciel: #dce8dc;
+  --bd-filet: 3px solid var(--bd-ink);
+}
+
+body.minigo {
+  background: var(--bd-paper);
+  color: var(--bd-ink);
+}
+
+body.minigo .lowdit-page-bg {
+  background:
+    radial-gradient(ellipse at 10% 0%, var(--bd-ciel) 0%, transparent 42%),
+    var(--bd-paper);
+}
+
+body.minigo .lowdit-page-bg::before,
+body.minigo .lowdit-page-bg::after {
+  display: none;
+}
+
+.minigo-header {
+  background: var(--bd-paper);
+  border-bottom: var(--bd-filet);
+  padding-block: 0.75rem;
+}
+
+.minigo-logo,
+.minigo-logo:hover {
+  text-decoration: none;
+  color: inherit;
+}
+
+.lowdit-logo__name {
+  font-family: Georgia, "Iowan Old Style", serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  border: 2px solid var(--bd-ink);
+  padding: 0.2rem 0.55rem;
+  display: inline-block;
+}
+
+.minigo-exports a {
+  border: var(--bd-filet);
+  padding: 0.35rem 0.7rem;
+  text-decoration: none;
+  font-weight: 700;
+  color: var(--bd-ink);
+}
+
+h2[id],
+h3[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+.minigo-header__inner {
+  max-width: 68rem;
+}
+
+.minigo-nav a {
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+.minigo-main {
+  max-width: 68rem;
+  padding-bottom: 4rem;
+}
+
+.minigo-page-header h1,
+.minigo-hero h1,
+.minigo-body h1 {
+  font-family: Georgia, "Iowan Old Style", serif;
+  letter-spacing: -0.03em;
+}
+
+.minigo-body a,
+.minigo-intro a {
+  color: var(--bd-serre);
+}
+
+/* —— Couverture / accueil —— */
+
+.bd-cover {
+  display: grid;
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+  padding: 1.5rem 1.5rem 1.75rem;
+  border: var(--bd-filet);
+  background: var(--bd-paper-2);
+  position: relative;
+}
+
+.bd-cover__stamp {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  border: 2px solid var(--bd-rouille);
+  color: var(--bd-rouille);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.5rem;
+  transform: rotate(8deg);
+}
+
+.bd-cover__eyebrow {
+  margin: 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--bd-terre);
+}
+
+.bd-cover h1 {
+  margin: 0;
+  font-family: Georgia, "Iowan Old Style", serif;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  line-height: 1.05;
+}
+
+.bd-cover__lead {
+  margin: 0;
+  max-width: 40rem;
+  font-size: 1.15rem;
+}
+
+.bd-quote {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  border: var(--bd-filet);
+  background: var(--bd-paper);
+  font-family: Georgia, serif;
+  font-size: 1.25rem;
+  font-style: italic;
+}
+
+.bd-quote cite {
+  display: block;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--bd-terre);
+}
+
+.bd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.bd-btn {
+  display: inline-block;
+  border: var(--bd-filet);
+  padding: 0.45rem 0.9rem;
+  text-decoration: none;
+  color: var(--bd-ink);
+  font-weight: 700;
+  background: var(--bd-paper);
+}
+
+.bd-btn--serre {
+  background: var(--bd-serre);
+  color: var(--bd-paper);
+  border-color: var(--bd-ink);
+}
+
+.bd-btn--rouille {
+  background: var(--bd-rouille);
+  color: var(--bd-paper);
+}
+
+/* —— Chemin de fer (7 cases) —— */
+
+.bd-rail {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin: 1.5rem 0 2.5rem;
+}
+
+@media (max-width: 50rem) {
+  .bd-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.bd-rail__cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-height: 8.5rem;
+  padding: 0.65rem 0.7rem;
+  border: var(--bd-filet);
+  background: var(--bd-paper);
+  text-decoration: none;
+  color: inherit;
+}
+
+.bd-rail__cell:hover,
+.bd-rail__cell:focus-visible {
+  background: var(--bd-ciel);
+}
+
+.bd-rail__n {
+  font-weight: 800;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+.bd-rail__t {
+  font-family: Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.bd-rail__p {
+  margin-top: auto;
+  font-size: 0.75rem;
+  color: var(--bd-terre);
+}
+
+.bd-rail__cell--focal {
+  background: var(--bd-ciel);
+  box-shadow: 4px 4px 0 var(--bd-ink);
+}
+
+/* —— Sections atelier —— */
+
+.bd-block {
+  margin: 2.5rem 0;
+}
+
+.bd-block h2 {
+  font-family: Georgia, serif;
+  font-size: 1.6rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--bd-ink);
+}
+
+.bd-schema {
+  border: var(--bd-filet);
+  background: var(--bd-paper);
+  padding: 0.5rem;
+}
+
+.bd-schema img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.bd-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 40rem) {
+  .bd-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bd-card {
+  border: var(--bd-filet);
+  padding: 1rem 1.1rem;
+  background: var(--bd-paper);
+}
+
+.bd-card h3 {
+  margin-top: 0;
+  font-family: Georgia, serif;
+}
+
+.bd-muted {
+  font-size: 0.9rem;
+  color: var(--bd-terre);
+}
+
+.bd-matiere {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--bd-ink);
+  font-size: 0.9rem;
+}
+
+/* —— À compléter (dossier) —— */
+
+.a-completer {
+  display: block;
+  min-height: 4.5rem;
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.7rem 0.85rem;
+  border: 2px dashed var(--bd-terre);
+  background: repeating-linear-gradient(
+    transparent,
+    transparent 1.35rem,
+    rgba(107, 58, 36, 0.12) 1.35rem,
+    rgba(107, 58, 36, 0.12) 1.4rem
+  );
+  color: var(--bd-terre);
+  font-size: 0.85rem;
+}
+
+.a-completer::before {
+  content: "À compléter · ";
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--bd-rouille);
+}
+
+.a-completer--long {
+  min-height: 9rem;
+}
+
+/* (pas de small-caps global : ça criait sur les tableaux du dossier) */
+
+/* —— Jalons (déroulé vertical) —— */
+
+.bd-timeline {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  border-left: var(--bd-filet);
+}
+
+.bd-timeline__item {
+  position: relative;
+  margin: 0 0 1.1rem 0;
+  padding: 0.7rem 1rem 0.7rem 1.4rem;
+}
+
+.bd-timeline__item::before {
+  content: "";
+  position: absolute;
+  left: -0.45rem;
+  top: 1rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--bd-paper);
+  border: 3px solid var(--bd-ink);
+}
+
+.bd-timeline__item--done::before {
+  background: var(--bd-serre);
+}
+
+.bd-timeline__item--focal {
+  background: var(--bd-ciel);
+  box-shadow: 4px 4px 0 var(--bd-ink);
+}
+
+.bd-timeline__item--focal::before {
+  background: var(--bd-rouille);
+  border-color: var(--bd-ink);
+}
+
+.bd-timeline__when {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bd-terre);
+  margin-bottom: 0.2rem;
+}
+
+/* —— Matière (cases intérieures) —— */
+
+.bd-matiere-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+  gap: 0.45rem;
+  margin-top: 1.5rem;
+}
+
+.bd-matiere-grid .bd-rail__cell {
+  min-height: 7rem;
+}
+
+.bd-workbook .minigo-body h2 {
+  font-family: Georgia, serif;
+  border-bottom: 2px solid var(--bd-ink);
+  padding-bottom: 0.25rem;
+}
+
+.minigo-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.6rem;
+  list-style: none;
+  padding: 0;
+}
+
+.minigo-card-grid .minigo-card {
+  border: var(--bd-filet);
+  background: var(--bd-paper);
+  padding: 0.85rem 1rem;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.minigo-card-grid .minigo-card h3 {
+  font-family: Georgia, serif;
+  margin: 0 0 0.4rem;
+}
+
+.minigo-card-grid .minigo-card a {
+  color: inherit;
+  text-decoration: none;
+}
