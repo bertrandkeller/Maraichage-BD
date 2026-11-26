@@ -6,16 +6,16 @@
 
 | Clé | Valeur | Rôle |
 | --- | --- | --- |
-| `params.lowdit.siteProfile` | `atelier` | Univers autonome : outil de scénarisation BD, pas catalogue Lowdit |
-| `params.lowdit.view` | `none` | Aucune feuille `views/<vue>.css` Minigo — peau locale documentée |
+| `params.lowdit.model` | `catalog` | Modèle catalog de minigo (listes, rubriques) |
+| `params.lowdit.models.catalog.sheet` | `none` | Aucune feuille de modèle — identité propre documentée |
 
-`view = "none"` signifie : le site consomme le **Core technique** Minigo (tokens, coque, partials) mais **pas** une posture éditoriale `publisher`, `thinktank`, etc. Le rendu est porté par :
+`sheet = "none"` signifie : le site consomme le kit (rôles, coque, partials) mais **pas** une feuille de modèle `publisher`, `thinktank`, etc. Le rendu est porté par :
 
 - `layouts/_partials/atelier/*` et accueil custom ;
 - `assets/css/site-overrides.css` ;
-- partial local `layouts/_partials/lowdit/view-styles.html` (ne charge une vue que si le resolver en renvoie une).
+- à venir : son propre `assets/css/marque.css` (tons terre), au même chemin que celui du kit.
 
-Sans `view` explicite, un profil `hub` ou vide dériverait vers `thinktank` ou `catalog` : d’où le couple **`atelier` + `none`** figé dans [`../hugo.toml`](../hugo.toml).
+Réglage figé dans [`../hugo.toml`](../hugo.toml).
 
 ## Compositions locales
 
@@ -25,7 +25,7 @@ Sans `view` explicite, un profil `hub` ou vide dériverait vers `thinktank` ou `
 | **reading** | Fiches matière (intérieur) | layouts section page |
 | **document** | Dossier imprimable | sortie `print` si activée |
 
-`params.org = "atelier-bd"` décrit l’organisation éditoriale ; ce n’est pas un substitut à `siteProfile`.
+`params.org = "atelier-bd"` décrit l’organisation éditoriale ; ce n’est pas un substitut à `model`.
 
 ## Références
 

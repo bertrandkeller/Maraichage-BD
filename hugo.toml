@@ -27,14 +27,17 @@ theme = ["github.com/lowdit/minigo", "github.com/lowdit/repogo"]
   organisation = 'Ça pousse pas tout seul'
 
 [params.lowdit]
-  siteProfile = 'atelier'
+  model = 'catalog'
   homeEyebrow = 'Atelier BD · maraîchage'
-  view = 'none'
   showPresentationLink = false
   mainSections = ['modeles']
   listStyle = 'cards'
   showSummary = true
   showDate = false
+
+# Modèle catalog de minigo, sans feuille de modèle.
+[params.lowdit.models.catalog]
+  sheet = 'none'
 
 [[menus.main]]
   name = 'Déroulé'
