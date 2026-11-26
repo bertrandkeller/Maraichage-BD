@@ -1,9 +1,9 @@
 {{ define "main" }}
-<header class="minigo-page-header">
+<header class="lowdit-page-header">
   <h1>{{ .Title }}</h1>
-  {{ with .Description }}<p class="minigo-desc">{{ . }}</p>{{ end }}
+  {{ with .Description }}<p class="lowdit-desc">{{ . }}</p>{{ end }}
 </header>
-{{ with .Content }}<div class="minigo-intro">{{ . }}</div>{{ end }}
+{{ with .Content }}<div class="lowdit-intro">{{ . }}</div>{{ end }}
 <section class="bd-split" aria-label="Modèles">
   {{ range .Pages }}
   <article class="bd-card">
