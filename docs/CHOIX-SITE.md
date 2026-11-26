@@ -29,5 +29,5 @@ Sans `view` explicite, un profil `hub` ou vide dériverait vers `thinktank` ou `
 
 ## Références
 
-- Guide variations : `lowdit-brand/brand/GUIDE-VARIATIONS-STYLES-REDACTEUR.md`
+- Guide variations : `lowdit-kit/docs/MODELES.md`
 - Revue config : `lowtech-dev-method/plans/done/REVUE-CONFIG-HUGO-VARIATIONS-2026-11-13.md`
