@@ -13,7 +13,7 @@
 
 - `layouts/_partials/atelier/*` et accueil custom ;
 - `assets/css/site-overrides.css` ;
-- à venir : son propre `assets/css/marque.css` (tons terre), au même chemin que celui du kit.
+- gelé (humain, 2026-11-26) : repris depuis Brand une fois Brand fini (son `assets/css/marque.css` en tons terre, au même chemin que celui du kit).
 
 Réglage figé dans [`../hugo.toml`](../hugo.toml).
 
