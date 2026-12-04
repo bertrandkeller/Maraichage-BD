@@ -30,6 +30,7 @@
 
 - Aucune fiche relue par le maraîcher : **zéro fiche validée**.
 - Marqueurs `[à vérifier]` sans source.
+- Revue CSS du 2026-12-04 documentée dans [`docs/REVUE-CSS-BRAND.md`](docs/REVUE-CSS-BRAND.md) : tableaux sans style, fond print teinté, copies du framework divergentes de lowdit-brand. **À reprendre après stabilisation de brand** (clôture `P-brand-ds-compositions-premium-proof-01`).
 - Site immersif (plan dessiné cliquable) : plus tard, quand les planches existent.
 - Pagination Paged.js du dossier en `document: report` : abandonnée ; le print actuel est un compte rendu fluide.
 
